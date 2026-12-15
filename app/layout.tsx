@@ -8,20 +8,39 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-terminal',
 });
 
+const siteUrl = new URL('https://juho.page/');
+const title = 'Juho - Software Engineer';
+const description =
+  "Explore Juho's web projects, including a browser-based AI image classifier, an ASCII art generator, and a tool that shows what websites can learn about you.";
+const images = [
+  {
+    url: '/social-preview.png',
+    width: 1200,
+    height: 630,
+    alt: title,
+  },
+];
+
 export const metadata: Metadata = {
-  title: 'Juho - Software Engineer',
-  description:
-    'Portfolio of Juho. Software Engineer building tools and applications with modern technologies.',
+  metadataBase: siteUrl,
+  title,
+  description,
+  alternates: { canonical: siteUrl },
   openGraph: {
-    title: 'Juho - Software Engineer',
-    description:
-      'Portfolio of Juho. Software Engineer building tools and applications with modern technologies.',
-    url: 'https://juho.page',
-    siteName: 'juho.page',
+    title,
+    description,
+    url: siteUrl,
+    siteName: siteUrl.hostname,
     locale: 'en_US',
     type: 'website',
+    images,
   },
-  metadataBase: new URL('https://juho.page'),
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images,
+  },
 };
 
 export default function RootLayout({
