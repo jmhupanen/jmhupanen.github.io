@@ -2,7 +2,6 @@
 
 @theme {
   --color-surface: #1e3a5f;
-  --color-surface-light: #264a73;
 }
 
 @layer base {

@@ -50,7 +50,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} ${jetbrainsMono.variable} min-h-screen flex flex-col`}>
+      <body
+        className={`${inter.className} ${jetbrainsMono.variable} min-h-screen flex flex-col`}
+      >
         {children}
       </body>
     </html>

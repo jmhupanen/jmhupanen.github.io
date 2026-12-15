@@ -61,7 +61,13 @@ export default function ParticleNetwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Eased mouse and scroll tracking
-  const mouseRef = useRef({ targetX: -9999, targetY: -9999, x: -9999, y: -9999, active: false });
+  const mouseRef = useRef({
+    targetX: -9999,
+    targetY: -9999,
+    x: -9999,
+    y: -9999,
+    active: false,
+  });
   const scrollRef = useRef({ targetY: 0, y: 0 });
 
   const animationRef = useRef<number>(0);
@@ -69,9 +75,7 @@ export default function ParticleNetwork() {
   const particleCountRef = useRef<number>(0);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -95,7 +99,10 @@ export default function ParticleNetwork() {
       // Responsive density
       const targetCount = w < 768 ? 50 : 120;
 
-      if (particlesRef.current.length === 0 || particleCountRef.current !== targetCount) {
+      if (
+        particlesRef.current.length === 0 ||
+        particleCountRef.current !== targetCount
+      ) {
         particleCountRef.current = targetCount;
         particlesRef.current = createParticles(w, h, targetCount);
       } else {
@@ -132,10 +139,13 @@ export default function ParticleNetwork() {
     const updateParticles = () => {
       // Lerping (Smooth Easing)
       if (mouseRef.current.active) {
-        mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.15;
-        mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.15;
+        mouseRef.current.x +=
+          (mouseRef.current.targetX - mouseRef.current.x) * 0.15;
+        mouseRef.current.y +=
+          (mouseRef.current.targetY - mouseRef.current.y) * 0.15;
       }
-      scrollRef.current.y += (scrollRef.current.targetY - scrollRef.current.y) * 0.1;
+      scrollRef.current.y +=
+        (scrollRef.current.targetY - scrollRef.current.y) * 0.1;
 
       const { x: mx, y: my, active } = mouseRef.current;
       const scrollOffset = getScrollOffset();
