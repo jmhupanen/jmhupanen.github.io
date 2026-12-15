@@ -4,6 +4,7 @@ import '../styles/globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
 const jetbrainsMono = JetBrains_Mono({
+  weight: '700',
   subsets: ['latin'],
   variable: '--font-terminal',
 });
