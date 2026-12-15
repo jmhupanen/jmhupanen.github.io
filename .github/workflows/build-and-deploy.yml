@@ -1,27 +1,68 @@
 name: Deploy to GitHub Pages
 
 on:
+  pull_request:
   push:
-    branches: [ master ]
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-deploy:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: lts/*
-          cache: 'npm'
+          node-version: 26
+          cache: npm
 
-      - name: Install and Build
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Upload static export
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: out/
+          if-no-files-found: error
+
+  deploy:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: out
+
+      # Builds can finish out of order, even when deployments run one at a time.
+      - name: Check whether this commit is still at the tip of master
+        id: head
+        shell: bash
         run: |
-          npm ci
-          npm run build
           touch out/.nojekyll
+          head=$(git ls-remote --exit-code origin refs/heads/master | cut -f1)
+          if [[ "$head" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Deploy
+        if: steps.head.outputs.current == 'true'
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
