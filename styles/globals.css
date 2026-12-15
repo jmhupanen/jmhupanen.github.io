@@ -49,5 +49,25 @@
   .animate-fade-in {
     animation: fade-in 0.8s ease-out both;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in,
+  .animate-fade-in-up {
+    animation: none;
+  }
+
+  article.group {
+    translate: none;
+    transition-property: box-shadow;
+  }
+
+  article.group img {
+    scale: none;
+    transition: none;
+  }
 }

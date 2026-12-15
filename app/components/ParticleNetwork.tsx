@@ -65,9 +65,9 @@ export default function ParticleNetwork() {
   const particleCountRef = useRef<number>(0);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
+    const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
-    ).matches;
+    );
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -123,7 +123,9 @@ export default function ParticleNetwork() {
       scrollRef.current.targetY = window.scrollY;
     };
 
-    const draw = () => {
+    const getScrollOffset = () => scrollRef.current.y * 0.2;
+
+    const updateParticles = () => {
       // Lerping (Smooth Easing)
       if (mouseRef.current.active) {
         mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.15;
@@ -132,17 +134,13 @@ export default function ParticleNetwork() {
       scrollRef.current.y += (scrollRef.current.targetY - scrollRef.current.y) * 0.1;
 
       const { x: mx, y: my, active } = mouseRef.current;
-      const scrollOffset = scrollRef.current.y * 0.2; // Parallax magnitude
+      const scrollOffset = getScrollOffset();
       const particles = particlesRef.current;
 
-      ctx.clearRect(0, 0, w, h);
-
-      const motionMultiplier = prefersReducedMotion ? 0.15 : 1.0;
-
       for (const p of particles) {
-        p.wanderAngle += (Math.random() - 0.5) * WANDER_RATE * motionMultiplier;
-        let ax = Math.cos(p.wanderAngle) * WANDER_STRENGTH * motionMultiplier;
-        let ay = Math.sin(p.wanderAngle) * WANDER_STRENGTH * motionMultiplier;
+        p.wanderAngle += (Math.random() - 0.5) * WANDER_RATE;
+        let ax = Math.cos(p.wanderAngle) * WANDER_STRENGTH;
+        let ay = Math.sin(p.wanderAngle) * WANDER_STRENGTH;
 
         // Compute parallax Y position for interactions
         const py = p.y - scrollOffset;
@@ -156,8 +154,8 @@ export default function ParticleNetwork() {
           if (cdistSq > 0 && cdistSq < cursorRadSq) {
             const cdist = Math.sqrt(cdistSq);
             const t = 1 - cdist / CURSOR_RADIUS;
-            ax += (cdx / cdist) * t * t * CURSOR_REPEL_WEIGHT * motionMultiplier;
-            ay += (cdy / cdist) * t * t * CURSOR_REPEL_WEIGHT * motionMultiplier;
+            ax += (cdx / cdist) * t * t * CURSOR_REPEL_WEIGHT;
+            ay += (cdy / cdist) * t * t * CURSOR_REPEL_WEIGHT;
           }
         }
 
@@ -166,7 +164,7 @@ export default function ParticleNetwork() {
         p.vx *= 0.96;
         p.vy *= 0.96;
 
-        const limited = limitVec(p.vx, p.vy, MAX_SPEED * motionMultiplier);
+        const limited = limitVec(p.vx, p.vy, MAX_SPEED);
         p.vx = limited.vx;
         p.vy = limited.vy;
 
@@ -180,6 +178,13 @@ export default function ParticleNetwork() {
         if (p.y - scrollOffset < -50) p.y += h + 100;
         else if (p.y - scrollOffset > h + 50) p.y -= h + 100;
       }
+    };
+
+    const draw = () => {
+      const particles = particlesRef.current;
+      const { x: mx, y: my, active } = mouseRef.current;
+      const scrollOffset = getScrollOffset();
+      ctx.clearRect(0, 0, w, h);
 
       const connectionRadiusSq = CONNECTION_RADIUS * CONNECTION_RADIUS;
 
@@ -237,28 +242,56 @@ export default function ParticleNetwork() {
 
       // Reset shadow for next frame connections
       ctx.shadowBlur = 0;
-
-      animationRef.current = requestAnimationFrame(draw);
     };
 
-    resize();
+    const animate = () => {
+      updateParticles();
+      draw();
+      animationRef.current = requestAnimationFrame(animate);
+    };
 
-    // Initial scroll sync
-    onScroll();
-
-    window.addEventListener('resize', resize);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseleave', onMouseLeave);
-
-    animationRef.current = requestAnimationFrame(draw);
-
-    return () => {
-      window.removeEventListener('resize', resize);
+    const stopMotion = () => {
+      cancelAnimationFrame(animationRef.current);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseleave', onMouseLeave);
-      cancelAnimationFrame(animationRef.current);
+      onMouseLeave();
+    };
+
+    const syncMotion = () => {
+      stopMotion();
+      if (reducedMotion.matches) {
+        // Keep the frozen positions in viewport coordinates across resizes.
+        const offset = getScrollOffset();
+        for (const particle of particlesRef.current) {
+          particle.y -= offset;
+        }
+        scrollRef.current.y = 0;
+        draw();
+        return;
+      }
+
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseleave', onMouseLeave);
+      animationRef.current = requestAnimationFrame(animate);
+    };
+
+    const onResize = () => {
+      resize();
+      if (reducedMotion.matches) draw();
+    };
+
+    resize();
+    syncMotion();
+    window.addEventListener('resize', onResize);
+    reducedMotion.addEventListener('change', syncMotion);
+
+    return () => {
+      stopMotion();
+      window.removeEventListener('resize', onResize);
+      reducedMotion.removeEventListener('change', syncMotion);
     };
   }, []);
 
