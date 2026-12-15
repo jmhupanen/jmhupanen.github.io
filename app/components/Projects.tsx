@@ -1,7 +1,15 @@
+import widths from '../data/screenshot-widths.json';
 import Image from 'next/image';
 import { projects } from '../data/projects';
 import { ExternalLinkIcon } from './icons/ExternalLinkIcon';
 import { GitHubIcon } from './icons/GitHubIcon';
+
+function screenshotSrcSet(image: string) {
+    const file = image.slice(1);
+    return widths
+        .map((width) => `/screenshots/${width}-${file} ${width}w`)
+        .join(', ');
+}
 
 const Projects = () => {
     return (
@@ -17,16 +25,21 @@ const Projects = () => {
                         style={{ animationDelay: `${index * 150}ms` }}
                     >
                         {project.image && (
-                            <div className="overflow-hidden">
+                            <picture className="block overflow-hidden">
+                                <source
+                                    type="image/webp"
+                                    srcSet={screenshotSrcSet(project.image)}
+                                    sizes="(min-width: 64rem) 19rem, (min-width: 48rem) calc(50vw - 2.5rem), calc(100vw - 3rem)"
+                                />
                                 <Image
                                     src={project.image}
                                     alt={`${project.title} screenshot`}
                                     width={600}
                                     height={400}
                                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                                    priority={index === 0}
+                                    loading={index === 0 ? 'eager' : 'lazy'}
                                 />
-                            </div>
+                            </picture>
                         )}
                         <div className="p-6 flex-1 flex flex-col">
                             <h3 className="text-xl font-semibold text-blue-300 mb-2">

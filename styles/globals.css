@@ -20,6 +20,16 @@
 }
 
 @layer utilities {
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .blinking-cursor {
+    animation: blink 1.06s step-end infinite;
+  }
+
   @keyframes fade-in-up {
     from {
       opacity: 0;
@@ -56,6 +66,7 @@
     scroll-behavior: auto;
   }
 
+  .blinking-cursor,
   .animate-fade-in,
   .animate-fade-in-up {
     animation: none;

@@ -2,6 +2,10 @@
 
 import { useEffect, useRef } from 'react';
 
+// Preserve the original 60 Hz simulation while rendering at 30 FPS.
+const FRAME_MS = 1000 / 30;
+const STEPS_PER_FRAME = 2;
+
 // Visuals
 const BASE_RADIUS = 1.5;
 const MAX_RADIUS = 4;
@@ -79,7 +83,7 @@ export default function ParticleNetwork() {
     let h = window.innerHeight;
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
@@ -244,13 +248,27 @@ export default function ParticleNetwork() {
       ctx.shadowBlur = 0;
     };
 
-    const animate = () => {
-      updateParticles();
-      draw();
+    let lastFrame: number | undefined;
+    const animate = (now: number) => {
       animationRef.current = requestAnimationFrame(animate);
+      if (lastFrame === undefined) {
+        lastFrame = now;
+        draw();
+        return;
+      }
+
+      // Carry fractional frames forward and bound catch-up after a hidden tab.
+      const elapsed = now - lastFrame;
+      const frames = Math.floor((elapsed + 0.1) / FRAME_MS);
+      if (frames < 1) return;
+      lastFrame += frames * FRAME_MS;
+      const steps = Math.min(frames, 3) * STEPS_PER_FRAME;
+      for (let i = 0; i < steps; i++) updateParticles();
+      draw();
     };
 
     const stopMotion = () => {
+      lastFrame = undefined;
       cancelAnimationFrame(animationRef.current);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('mousemove', onMouseMove);

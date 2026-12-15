@@ -1,6 +1,8 @@
 {
   "private": true,
   "scripts": {
+    "predev": "node scripts/screenshots.mjs",
+    "prebuild": "node scripts/screenshots.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "serve out",
@@ -21,6 +23,7 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "prettier": "3.10.3",
     "serve": "^14.2.8",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0"
