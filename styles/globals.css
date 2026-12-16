@@ -13,6 +13,11 @@
     @apply bg-[#162847] text-[#f0f4f8] tracking-wide antialiased;
   }
 
+  a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+  }
+
   ::selection {
     @apply bg-blue-400/30 text-white;
   }

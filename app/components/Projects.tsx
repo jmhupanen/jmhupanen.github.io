@@ -69,7 +69,7 @@ const Projects = () => {
                     aria-label={`Live Demo for ${project.title}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-blue-300 hover:text-blue-200 transition-colors duration-200 focus:ring-2 focus:ring-blue-300 focus:outline-none rounded-sm"
+                    className="inline-flex items-center gap-1.5 text-sm text-blue-300 hover:text-blue-200 transition-colors duration-200 rounded-sm"
                   >
                     <ExternalLinkIcon />
                     Live Demo
@@ -81,7 +81,7 @@ const Projects = () => {
                     aria-label={`Source for ${project.title}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-blue-300 hover:text-blue-200 transition-colors duration-200 focus:ring-2 focus:ring-blue-300 focus:outline-none rounded-sm"
+                    className="inline-flex items-center gap-1.5 text-sm text-blue-300 hover:text-blue-200 transition-colors duration-200 rounded-sm"
                   >
                     <GitHubIcon />
                     Source
