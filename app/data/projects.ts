@@ -5,7 +5,7 @@ export const projects: Project[] = [
     id: 1,
     title: 'TLDR',
     description:
-      'A simple URL shortener including support for the deployer to define so called "secret keywords" for redirection to the newest YouTube video of a chosen channel.',
+      'Turn long URLs into short links. Optional YouTube shortcuts always point to the latest video from a chosen channel.',
     image: '/tldr-screenshot.webp',
     link: 'https://tldr.juho.page/',
     github: 'https://github.com/jmhupanen/tldr-url-shortener/',
@@ -15,7 +15,7 @@ export const projects: Project[] = [
     id: 2,
     title: 'InstAnalyze',
     description:
-      'A browser-based AI-powered image analysis tool that allows users to upload images and analyze them using image classification model MobileNet v3.',
+      'Choose a photo and see which labels MobileNet v3 predicts, along with a confidence score for each. The image stays in your browser.',
     image: '/instanalyze-screenshot.webp',
     link: 'https://instanalyze.juho.page/',
     github: 'https://github.com/jmhupanen/instanalyze/',
@@ -25,7 +25,7 @@ export const projects: Project[] = [
     id: 3,
     title: 'ASCII Art Generator',
     description:
-      'An ASCII art generator with customization options that converts uploaded images into ASCII art.',
+      'Turn an image into ASCII art. Preview different character sets and colors, then copy the text or export an animated GIF.',
     image: '/ascii-screenshot.webp',
     link: 'https://juho.page/ascii-art-generator/',
     github: 'https://github.com/jmhupanen/ascii-art-generator/',
@@ -34,7 +34,8 @@ export const projects: Project[] = [
   {
     id: 4,
     title: 'You',
-    description: 'Everything websites know about you, and more.',
+    description:
+      'See what your browser reveals about your device and time zone, and where websites think you are based on your IP address.',
     image: '/you-screenshot.webp',
     link: 'https://juho.page/you/',
     github: 'https://github.com/jmhupanen/you/',
