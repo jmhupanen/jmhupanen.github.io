@@ -40,4 +40,14 @@ export const projects: Project[] = [
     github: 'https://github.com/jmhupanen/you/',
     tags: [],
   },
+  {
+    id: 5,
+    title: 'Coffee Maker Timer',
+    description:
+      'An interactive 3D coffee timer. Choose how many cups to brew and watch the carafe fill as the timer counts down.',
+    image: '/coffee-maker-timer-screenshot.webp',
+    link: 'https://juho.page/coffee-maker-timer/',
+    github: 'https://github.com/jmhupanen/coffee-maker-timer/',
+    tags: [],
+  },
 ];
