@@ -57,7 +57,8 @@ export const projects: Project[] = [
     description:
       'Explore a 3D apartment and use the computer on the desk to browse this portfolio or play Freedoom.',
     image: '/space-screenshot.webp',
-    imageClassName: 'object-[50%_33%] origin-[50%_20%] transform-[scale(1.35)]',
+    imageClassName:
+      'object-[50%_24%] origin-[50%_16%] max-[28rem]:transform-[scale(1.6)] md:transform-[scale(1.3)] lg:transform-[scale(1.6)]',
     link: 'https://juho.page/space/',
     github: 'https://github.com/jmhupanen/space/',
     tags: [],
