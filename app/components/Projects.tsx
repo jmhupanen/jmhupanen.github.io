@@ -23,7 +23,7 @@ const Projects = () => {
                                     alt={`${project.title} screenshot`}
                                     width={600}
                                     height={400}
-                                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                                    className={`w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300 ${project.imageClassName ?? ''}`}
                                     priority={index === 0}
                                 />
                             </div>

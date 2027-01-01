@@ -41,4 +41,15 @@ export const projects: Project[] = [
         github: 'https://github.com/jmhupanen/you/',
         tags: [],
     },
+    {
+        id: 5,
+        title: 'Space',
+        description:
+            'Explore a 3D apartment and use the computer on the desk to browse this portfolio or play Freedoom.',
+        image: '/space-screenshot.webp',
+        imageClassName: 'object-[50%_33%] origin-[50%_20%] transform-[scale(1.35)]',
+        link: 'https://juho.page/space/',
+        github: 'https://github.com/jmhupanen/space/',
+        tags: [],
+    },
 ];
