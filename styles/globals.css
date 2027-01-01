@@ -2,7 +2,6 @@
 
 @theme {
   --color-surface: #1e3a5f;
-  --color-surface-light: #264a73;
 }
 
 @layer base {
@@ -14,12 +13,27 @@
     @apply bg-[#162847] text-[#f0f4f8] tracking-wide antialiased;
   }
 
+  a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+  }
+
   ::selection {
     @apply bg-blue-400/30 text-white;
   }
 }
 
 @layer utilities {
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .blinking-cursor {
+    animation: blink 1.06s step-end infinite;
+  }
+
   @keyframes fade-in-up {
     from {
       opacity: 0;
@@ -49,5 +63,26 @@
   .animate-fade-in {
     animation: fade-in 0.8s ease-out both;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .blinking-cursor,
+  .animate-fade-in,
+  .animate-fade-in-up {
+    animation: none;
+  }
+
+  article.group {
+    translate: none;
+    transition-property: box-shadow;
+  }
+
+  article.group img {
+    scale: none;
+    transition: none;
+  }
 }
